@@ -1,0 +1,1079 @@
+/* 1. ПЕРЕМЕННЫЕ ПАЛИТРЫ (Контраст двух миров) */
+:root {
+  /* Республика Сан-Магнолия (Стерильный светлый штаб) */
+  --rep-bg: #eef1f5;
+  --rep-surface: #ffffff;
+  --rep-text: #18202c;
+  --rep-accent: #3b82f6;
+
+  /* 86-й сектор (Суровый тактический HUD) */
+  --sec-bg: #0b0d10;
+  --sec-surface: #151921;
+  --sec-text: #e2e8f0;
+  --sec-accent: #e11d48; /* Цвет паучьих лилий и визоров */
+
+  --border-hud: rgba(255, 255, 255, 0.12);
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-sans: system-ui, -apple-system, sans-serif;
+
+  /* ... твои цвета ... */
+  --font-display: 'Oswald', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* Военный рубленый стиль для всех заголовков */
+h1, h2, h3, .hud-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--sec-bg);
+  color: var(--sec-text);
+  font-family: var(--font-sans);
+  overflow: hidden; /* Жёстко убираем скролл страницы */
+}
+
+/* 2. СЕТКА КАБИНЫ (CSS Grid Areas) */
+.terminal-grid {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: 56px 1fr 52px;
+  /* По умолчанию экран поделён 38% (Республика) на 62% (86-й сектор) */
+  grid-template-columns: 38fr 62fr;
+  grid-template-areas:
+    "top      top"
+    "republic sector86"
+    "bottom   bottom";
+  transition: grid-template-columns 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Режимы фокуса (будем переключать классами через JS) */
+.terminal-grid.focus-republic { grid-template-columns: 75fr 25fr; }
+.terminal-grid.focus-sector86 { grid-template-columns: 20fr 80fr; }
+
+/* 3. ВЕРХНЯЯ И НИЖНЯЯ ПАНЕЛИ HUD */
+.hud-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #07090b;
+  border-bottom: 1px solid var(--border-hud);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.signal-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--sec-accent);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 8px var(--sec-accent);
+}
+
+.hud-controls button {
+  background: transparent;
+  border: 1px solid var(--border-hud);
+  color: var(--sec-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hud-controls button[data-focus="republic"] { --btn-color: #3b82f6; }
+.hud-controls button[data-focus="split"]    { --btn-color: #e2e8f0; }
+.hud-controls button[data-focus="sector86"] { --btn-color: #e11d48; }
+
+.hud-controls button:hover,
+.hud-controls button.active {
+  background: var(--btn-color);
+  border-color: var(--btn-color);
+  color: #fff;
+}
+
+/* Для светлой серебристой кнопки «Синхронизация» делаем текст тёмным, чтобы он читался */
+.hud-controls button[data-focus="split"]:hover,
+.hud-controls button[data-focus="split"].active {
+  color: #0b0d10;
+  font-weight: 700;
+}
+
+.hud-bottom {
+  grid-area: bottom;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  background: #07090b;
+  border-top: 1px solid var(--border-hud);
+  font-family: var(--font-mono);
+}
+
+.nav-node {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+
+.nav-node:hover,
+.nav-node.active {
+  color: var(--sec-accent);
+}
+
+/* 4. ДВЕ КОНТРАСТНЫЕ ЗОНЫ */
+.zone {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.zone-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* Левая зона: Республика Сан-Магнолия */
+.zone-republic {
+  grid-area: republic;
+  background:
+    linear-gradient(rgba(24, 32, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 32, 44, 0.04) 1px, transparent 1px),
+    var(--rep-bg);
+  background-size: 32px 32px;
+  color: var(--rep-text);
+  border-right: 3px solid var(--sec-accent);
+}
+
+/* Чуть увеличим ширину сжатой колонки (24fr вместо 20fr), чтобы карточка не ломалась */
+.terminal-grid.focus-sector86 {
+  grid-template-columns: 24fr 76fr;
+}
+
+.handler-card {
+  margin: auto 0;
+  background: var(--rep-surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: center;
+  border-left: 4px solid var(--rep-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.handler-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(24, 32, 44, 0.12);
+}
+
+.handler-card img {
+  width: 155px;
+  height: 215px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: top;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.handler-meta {
+  min-width: 0;
+}
+
+/* Фиксируем высоту абзаца, чтобы перенос строк при сужении/расширении не дёргал карточку */
+.handler-meta p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-top: 6px;
+  min-height: calc(1.45em * 3);
+  transition: opacity 0.25s ease;
+}
+
+.open-dossier {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--rep-text);
+  color: #fff;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Консоль телеметрии штаба Сан-Магнолии */
+.republic-telemetry {
+  background: var(--rep-surface);
+  border: 1px solid rgba(24, 32, 44, 0.1);
+  border-left: 4px solid var(--rep-accent);
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--rep-accent);
+}
+
+.raid-waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 22px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(24, 32, 44, 0.1);
+}
+
+.raid-waveform span {
+  flex: 1;
+  background: var(--rep-accent);
+  opacity: 0.65;
+  animation: wave-sync 1.2s ease-in-out infinite alternate;
+}
+
+.raid-waveform span:nth-child(2n) { animation-delay: 0.2s; }
+.raid-waveform span:nth-child(3n) { animation-delay: 0.45s; }
+.raid-waveform span:nth-child(4n) { animation-delay: 0.7s; }
+
+@keyframes wave-sync {
+  0%   { height: 25%; opacity: 0.35; }
+  100% { height: 100%; opacity: 0.9; }
+}
+
+.telemetry-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.telemetry-list li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.telemetry-list strong {
+  color: var(--rep-text);
+}
+
+/* Плавное сжатие при фокусе на 86-й сектор (без резкого display: none) */
+.terminal-grid.focus-sector86 .handler-card {
+  padding: 14px;
+  gap: 14px;
+}
+
+.terminal-grid.focus-sector86 .handler-card img {
+  width: 82px;
+  height: 120px;
+}
+
+.terminal-grid.focus-sector86 .handler-meta p {
+  opacity: 0;
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.terminal-grid.focus-sector86 .republic-telemetry {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.handler-card img {
+  width: 110px;
+  height: 145px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.open-dossier {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--rep-text);
+  color: #fff;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* Консоль телеметрии штаба Сан-Магнолии */
+.republic-telemetry {
+  background: var(--rep-surface);
+  border: 1px solid rgba(24, 32, 44, 0.1);
+  border-left: 4px solid var(--rep-accent);
+  padding: 16px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: var(--rep-accent);
+}
+
+/* Живая волна синхронизации */
+.raid-waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 22px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(24, 32, 44, 0.1);
+}
+
+.raid-waveform span {
+  flex: 1;
+  background: var(--rep-accent);
+  opacity: 0.65;
+  animation: wave-sync 1.2s ease-in-out infinite alternate;
+}
+
+.raid-waveform span:nth-child(2n) { animation-delay: 0.2s; }
+.raid-waveform span:nth-child(3n) { animation-delay: 0.45s; }
+.raid-waveform span:nth-child(4n) { animation-delay: 0.7s; }
+
+@keyframes wave-sync {
+  0%   { height: 25%; opacity: 0.35; }
+  100% { height: 100%; opacity: 0.9; }
+}
+
+.telemetry-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #475569;
+}
+
+.telemetry-list li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.telemetry-list strong {
+  color: var(--rep-text);
+}
+
+/* Центрируем карточку куратора в левой колонке и оформляем штаб */
+.zone-republic {
+  background:
+    linear-gradient(rgba(24, 32, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 32, 44, 0.04) 1px, transparent 1px),
+    var(--rep-bg);
+  background-size: 32px 32px;
+}
+
+.handler-card {
+  margin: auto 0; /* Оставляет карточку ровно по центру по вертикали */
+  background: var(--rep-surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: row; /* Возвращаем горизонтальную раскладку: фото слева, текст справа */
+  gap: 20px;
+  align-items: center;
+  border-left: 4px solid var(--rep-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.handler-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(24, 32, 44, 0.12);
+}
+
+.handler-card img {
+  width: 155px;        /* Вертикальные пропорции под портрет */
+  height: 215px;
+  flex-shrink: 0;      /* Запрещаем картинке сжиматься, если текст длинный */
+  object-fit: cover;
+  object-position: top;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* Правая зона: 86-й сектор */
+.zone-sector86 {
+  grid-area: sector86;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(225, 29, 72, 0.08), transparent 65%),
+    var(--sec-bg);
+}
+
+/* 5. АДАПТИВНЫЙ ВЕЕР / СТОПКА / РЯД КАРТОЧЕК */
+.fan-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-fan {
+  position: relative;
+  /* Параметры по умолчанию (Режим СИНХРОНИЗАЦИЯ — веер) */
+  --card-w: 250px;
+  --card-h: 360px;
+  --spread: 85px;
+  --angle: 7deg;
+  --arc: 10px;
+  --push-dist: 145px;
+
+  width: var(--card-w);
+  height: var(--card-h);
+  list-style: none;
+  transition: width 0.45s ease, height 0.45s ease;
+}
+
+/* Узкая зона (Фокус на Сан-Магнолии) -> Карточки собираются в плотную стопку */
+.terminal-grid.focus-republic .card-fan {
+  --card-w: 205px;
+  --card-h: 300px;
+  --spread: 12px;
+  --angle: 2.5deg;
+  --arc: 2px;
+  --push-dist: 30px;
+}
+
+/* Широкая зона (Фокус на 86-м секторе) -> Карточки встают в ровный ряд */
+.terminal-grid.focus-sector86 .card-fan {
+  --card-w: 205px;
+  --card-h: 325px;
+  --spread: 220px; /* Шаг чуть больше ширины карты — встают ровно бок о бок */
+  --angle: 0deg;
+  --arc: 0px;
+  --push-dist: 0px; /* В ровном ряду раздвигать соседей не нужно */
+}
+
+.fan-item {
+  position: absolute;
+  inset: 0;
+  --offset: calc(var(--i) - (var(--total) - 1) / 2);
+  --push: 0px;
+
+  transform-origin: bottom center;
+  transform:
+    translateX(calc(var(--offset) * var(--spread) + var(--push)))
+    translateY(calc(abs(var(--offset)) * var(--arc)))
+    rotate(calc(var(--offset) * var(--angle)));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: calc(10 - abs(var(--offset)));
+}
+
+/* Соседи расступаются (работает в веере и в стопке, а в ряду --push-dist: 0px) */
+.fan-item:has(~ .fan-item:hover) {
+  --push: calc(var(--push-dist) * -1);
+}
+
+.fan-item:hover ~ .fan-item {
+  --push: var(--push-dist);
+}
+
+.fan-item:hover {
+  transform:
+    translateX(calc(var(--offset) * var(--spread)))
+    translateY(0)
+    rotate(0deg);
+  z-index: 20;
+}
+
+.pilot-card {
+  width: 100%;
+  height: 100%;
+  background: var(--sec-surface);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--sec-text);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: -12px 12px 28px rgba(0, 0, 0, 0.65);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+}
+
+.fan-item:hover .pilot-card {
+  transform: translateY(-22px) scale(1.04);
+  border-color: var(--sec-accent);
+}
+
+.pilot-card img {
+  width: 100%;
+  height: 75%; /* Процентная высота, чтобы фото красиво подстраивалось под размер карты */
+  object-fit: cover;
+  object-position: top;
+}
+
+.pilot-card .callsign {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sec-accent);
+  padding: 10px 14px 2px;
+  letter-spacing: 0.08em;
+}
+
+.pilot-card strong {
+  padding: 0 14px;
+  font-size: 1rem;
+}
+
+/* Нижняя панель переговоров Para-RAID */
+.raid-comms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hud);
+}
+
+.comms-data {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0; /* Защита от растягивания flex-контейнера длинным текстом */
+}
+
+.comms-sender {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sec-accent);
+  letter-spacing: 0.08em;
+}
+
+.comms-quote {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#nextQuoteBtn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+}
+
+/* 6. НАТИВНЫЙ <dialog> С ПЛАВНОЙ АНИМАЦИЕЙ (@starting-style) */
+.dossier-dialog {
+  margin: auto;
+  background: var(--sec-surface);
+  color: var(--sec-text);
+  border: 1px solid var(--sec-accent);
+  padding: 24px;
+  width: min(740px, 92vw); /* Чуть расширили окно, чтобы тексту справа было свободно */
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+/* Открытое состояние */
+.dossier-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Стартовая точка в момент открытия (отсюда начинается анимация) */
+@starting-style {
+  .dossier-dialog[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+/* Затемнение фона вокруг модального окна */
+.dossier-dialog::backdrop {
+  background: rgba(5, 7, 10, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease,
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+
+.dossier-dialog[open]::backdrop {
+  background: rgba(5, 7, 10, 0.82);
+  backdrop-filter: blur(5px);
+}
+
+@starting-style {
+  .dossier-dialog[open]::backdrop {
+    background: rgba(5, 7, 10, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* Внутренняя вёрстка шапки и карточки досье */
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--sec-accent);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-hud);
+}
+
+#closeDialogBtn {
+  background: transparent;
+  border: 1px solid var(--border-hud);
+  color: var(--sec-text);
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#closeDialogBtn:hover {
+  background: var(--sec-accent);
+  border-color: var(--sec-accent);
+}
+
+.dossier-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr; /* Колонка под полный вертикальный арт */
+  gap: 28px;
+  align-items: center;
+}
+
+.dossier-portrait {
+  width: 100%;
+  height: auto;
+  max-height: 72vh;              /* Защита от вылезания за край экрана по высоте */
+  aspect-ratio: 736 / 1308;      /* Точные пропорции исходного арта (9:16) */
+  object-fit: contain;           /* Показывает картинку целиком без обрезки */
+  background: #0b0d10;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.dossier-details h3 {
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.dossier-role {
+  color: var(--sec-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+.dossier-specs {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-hud);
+}
+
+.dossier-bio {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+/* Светлая тема Сан-Магнолии для досье куратора */
+.dossier-dialog[data-faction="republic"] {
+  background: var(--rep-surface);
+  color: var(--rep-text);
+  border-color: var(--rep-accent);
+}
+
+.dossier-dialog[data-faction="republic"] .dialog-header {
+  color: var(--rep-accent);
+  border-bottom-color: rgba(24, 32, 44, 0.12);
+}
+
+.dossier-dialog[data-faction="republic"] #closeDialogBtn {
+  color: var(--rep-text);
+  border-color: rgba(24, 32, 44, 0.2);
+}
+
+.dossier-dialog[data-faction="republic"] #closeDialogBtn:hover {
+  background: var(--rep-accent);
+  border-color: var(--rep-accent);
+  color: #fff;
+}
+
+.dossier-dialog[data-faction="republic"] .dossier-role {
+  color: var(--rep-accent);
+}
+
+.dossier-dialog[data-faction="republic"] .dossier-specs {
+  border-bottom-color: rgba(24, 32, 44, 0.12);
+}
+
+.dossier-dialog[data-faction="republic"] .dossier-bio {
+  color: #334155;
+}
+
+.dossier-dialog[data-faction="republic"] .dossier-portrait {
+  background: var(--rep-bg);
+  border-color: rgba(24, 32, 44, 0.15);
+}
+
+/* =========================================================
+   7. CROSS-DOCUMENT VIEW TRANSITIONS (Плавные переходы)
+   ========================================================= */
+.hud-top {
+  view-transition-name: hud-top;
+  z-index: 100;
+}
+
+.hud-bottom {
+  view-transition-name: hud-bottom;
+  z-index: 100;
+}
+
+.terminal-grid,
+.arsenal-grid {
+  view-transition-name: main-stage;
+}
+
+::view-transition-old(main-stage) {
+  animation: stage-out 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+::view-transition-new(main-stage) {
+  animation: stage-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stage-out {
+  to {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes stage-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* =========================================================
+   8. СТРАНИЦА АНГАРА И СЛАЙД-ШОУ МЕХОВ
+   ========================================================= */
+.arsenal-grid {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: 56px 1fr 52px;
+  grid-template-areas:
+    "top"
+    "stage"
+    "bottom";
+}
+
+.hangar-stage {
+  grid-area: stage;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 48px;
+  position: relative;
+  /* Акцентный цвет меняется в зависимости от фракции слайда */
+  --unit-accent: #e11d48;
+  background:
+    radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--unit-accent) 12%, transparent), transparent 60%),
+    var(--sec-bg);
+  transition: background 0.5s ease;
+}
+
+.hangar-stage[data-faction="federation"] { --unit-accent: #38bdf8; }
+.hangar-stage[data-faction="legion"]     { --unit-accent: #a855f7; }
+
+.hangar-slides {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+}
+
+/* Все слайды лежат в одной ячейке Grid друг над другом */
+.hangar-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  /* Скрываем слайд шторкой справа */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.hangar-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: inset(0 0 0 0);
+}
+
+.slide-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Тактическая рамка-стенд позади меха */
+.slide-visual::before {
+  content: "";
+  position: absolute;
+  width: min(82%, 520px);
+  aspect-ratio: 1 / 1;
+  border: 1px dashed color-mix(in srgb, var(--unit-accent) 35%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--unit-accent) 14%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.slide-visual img {
+  width: min(100%, 600px);
+  height: auto;
+  max-height: min(62vh, 620px);
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.85));
+  transform: translateX(-24px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hangar-slide.active .slide-visual img {
+  transform: translateX(0);
+}
+
+/* Каскадный выезд текстовых характеристик */
+.slide-info > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hangar-slide.active .slide-info > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hangar-slide.active .mecha-badge       { transition-delay: 0.1s; }
+.hangar-slide.active h2                 { transition-delay: 0.18s; }
+.hangar-slide.active .mecha-desc        { transition-delay: 0.26s; }
+.hangar-slide.active .mecha-specs-list  { transition-delay: 0.34s; }
+
+.mecha-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--unit-accent);
+  border: 1px solid var(--unit-accent);
+  padding: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.slide-info h2 {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+}
+
+.mecha-desc {
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 24px;
+  max-width: 54ch;
+}
+
+.mecha-specs-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-hud);
+  padding-top: 18px;
+}
+
+.mecha-specs-list span {
+  color: #94a3b8;
+}
+
+.hangar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-hud);
+  padding-top: 18px;
+  font-family: var(--font-mono);
+}
+
+.tactical-btn {
+  background: transparent;
+  border: 1px solid var(--unit-accent);
+  color: var(--sec-text);
+  font-family: var(--font-mono);
+  padding: 10px 20px;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.tactical-btn:hover {
+  background: var(--unit-accent);
+  color: #fff;
+}
+
+/* =========================================================
+   9. ТАКТИЧЕСКИЙ HUD: СЕТКА, ПУЛЬСАЦИЯ И БЛИКИ КНОПОК
+   ========================================================= */
+
+/* 1. Пульсация индикатора связи Para-RAID */
+.signal-indicator {
+  animation: raid-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes raid-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.75);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 7px rgba(225, 29, 72, 0);
+  }
+}
+
+/* 2. Координатная сетка и прицельные уголки на фоне */
+.zone-sector86,
+.hangar-stage {
+  background-image:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--unit-accent, #e11d48) 10%, transparent), transparent 65%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Прицельные визоры в верхнем правом и нижнем левом углах экрана */
+.zone-sector86::before,
+.hangar-stage::before {
+  content: "+ // TARGETING GRID ACTIVE";
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+/* 3. Диагональный блик при наведении на все тактические кнопки */
+.tactical-btn,
+#nextMechaBtn,
+.open-dossier,
+.hud-controls button {
+  position: relative;
+  overflow: hidden;
+}
+
+.tactical-btn::before,
+#nextMechaBtn::before,
+.open-dossier::before,
+.hud-controls button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-25deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tactical-btn:hover::before,
+#nextMechaBtn:hover::before,
+.open-dossier:hover::before,
+.hud-controls button:hover::before {
+  transform: translateX(340%) skewX(-25deg);
+}
+
+/* 4. Тактические скобки [ ] у активной ссылки в нижней панели */
+.nav-node.active::before {
+  content: "[ ";
+  color: var(--sec-accent);
+}
+
+.nav-node.active::after {
+  content: " ]";
+  color: var(--sec-accent);
+}

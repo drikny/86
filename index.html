@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARA-RAID // 86 Tactical Terminal</title>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Главный контейнер терминала: займёт ровно 100% высоты экрана без скролла -->
+    <div class="terminal-grid" id="terminal">
+
+        <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ ТЕЛЕМЕТРИИ -->
+        <header class="hud-top">
+            <div class="hud-status">
+                <span class="signal-indicator"></span>
+                <span>PARA-RAID LINK: ACTIVE</span>
+            </div>
+
+            <h1 class="hud-title">EIGHTY-SIX // TACTICAL ARCHIVE</h1>
+
+            <!-- Кнопка переключения фокуса: Республика / 86-й сектор / Общий вид -->
+            <div class="hud-controls">
+                <button type="button" data-focus="republic">САН-МАГНОЛИЯ</button>
+                <button type="button" data-focus="split" class="active">СИНХРОНИЗАЦИЯ</button>
+                <button type="button" data-focus="sector86">86-Й СЕКТОР</button>
+            </div>
+        </header>
+
+        <!-- 2. ЛЕВАЯ ЗОНА: РЕСПУБЛИКА САН-МАГНОЛИЯ (Штаб куратора) -->
+        <section class="zone zone-republic" aria-label="Республика Сан-Магнолия">
+            <div class="zone-header">
+                <span class="zone-tag">SECTOR 01–85 // GRAN MUR</span>
+                <h2>Штаб-квартира</h2>
+            </div>
+
+            <article class="handler-card">
+                <img src="assets/lena.jpg" alt="Владилена Милизе">
+                <div class="handler-meta">
+                    <span class="callsign">HANDLER ONE</span>
+                    <h3>Владилена Милизе</h3>
+                    <p>Куратор эскадрильи «Спирхед». Координация огня и тактическая поддержка из-за стены.</p>
+                    <button type="button" class="open-dossier" data-character="lena">Открыть личное дело</button>
+                </div>
+            </article>
+            <!-- Блок телеметрии штаба и синхронизации Para-RAID -->
+            <div class="republic-telemetry">
+                <div class="telemetry-row">
+                    <span class="telemetry-label">PARA-RAID SYNC</span>
+                    <span class="telemetry-value">98.4% // 5 NODES</span>
+                </div>
+
+                <!-- Анимированный эквалайзер нейросинхронизации -->
+                <div class="raid-waveform" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
+                <ul class="telemetry-list">
+                    <li><span>ПЕРИМЕТР ГРАН-МЮР:</span> <strong>СЕКТОР 01 — СТАБИЛЬНО</strong></li>
+                    <li><span>АРТИЛЛЕРИЯ ПОДДЕРЖКИ:</span> <strong>ГОТОВНОСТЬ 100%</strong></li>
+                    <li><span>КАНАЛ СВЯЗИ:</span> <strong>ШИФРОВАНИЕ // АЛЬБА-01</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. ПРАВАЯ ЗОНА: 86-Й СЕКТОР (Передовая и веер бойцов) -->
+        <main class="zone zone-sector86" aria-label="86-й сектор">
+            <div class="zone-header">
+                <span class="zone-tag">OUTSIDE THE WALL // SPEARHEAD</span>
+                <h2>Передовая линия</h2>
+            </div>
+
+            <!-- ВЕЕР КАРТОЧЕК: --total и --i понадобятся нам в CSS для расчёта углов -->
+            <div class="fan-stage">
+                <ul class="card-fan" style="--total: 5;">
+                    <li class="fan-item" style="--i: 0;">
+                        <button type="button" class="pilot-card" data-character="raiden">
+                            <img src="assets/raiden.jpg" alt="Райден Шуга">
+                            <span class="callsign">WEHRWOLF</span>
+                            <strong>Райден Шуга</strong>
+                        </button>
+                    </li>
+                    <li class="fan-item" style="--i: 1;">
+                        <button type="button" class="pilot-card" data-character="theo">
+                            <img src="assets/theo.jpg" alt="Тео Рикка">
+                            <span class="callsign">LAUGHING FOX</span>
+                            <strong>Тео Рикка</strong>
+                        </button>
+                    </li>
+                    <!-- Шин теперь ровно в центре (--i: 2) и выше остальных -->
+                    <li class="fan-item" style="--i: 2;">
+                        <button type="button" class="pilot-card" data-character="shin">
+                            <img src="assets/shin.jpg" alt="Шин Нодзэн">
+                            <span class="callsign">UNDERTAKER</span>
+                            <strong>Шин Нодзэн</strong>
+                        </button>
+                    </li>
+                    <li class="fan-item" style="--i: 3;">
+                        <button type="button" class="pilot-card" data-character="anju">
+                            <img src="assets/anju.jpg" alt="Анджу Эмма">
+                            <span class="callsign">SNOW WITCH</span>
+                            <strong>Анджу Эмма</strong>
+                        </button>
+                    </li>
+                    <li class="fan-item" style="--i: 4;">
+                        <button type="button" class="pilot-card" data-character="kurena">
+                            <img src="assets/kurena.jpg" alt="Курена Кукумила">
+                            <span class="callsign">GUNSLINGER</span>
+                            <strong>Курена Кукумила</strong>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- КАНАЛ ПЕРЕГОВОРОВ PARA-RAID -->
+            <div class="raid-comms">
+                <div class="comms-data">
+                    <span class="comms-sender" id="commsSender">HANDLER ONE // MILIZÉ</span>
+                    <p class="comms-quote" id="commsQuote">«Я не забуду о вас. Даже если вы уйдёте за горизонт, я буду
+                        помнить каждого».</p>
+                </div>
+                <button type="button" class="tactical-btn" id="nextQuoteBtn">Перехват сигнала &rarr;</button>
+            </div>
+        </main>
+
+        <!-- 4. НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (Переходы на другие страницы) -->
+        <nav class="hud-bottom" aria-label="Разделы архива">
+            <a href="index.html" class="nav-node active">00 // ТЕРМИНАЛ</a>
+            <a href="squadron.html" class="nav-node">01 // ЭСКАДРИЛЬЯ</a>
+            <a href="arsenal.html" class="nav-node">02 // АНГАР МЕХОВ</a>
+            <a href="world.html" class="nav-node">03 // ХРОНИКА ВОЙНЫ</a>
+        </nav>
+
+    </div>
+
+    <!-- 5. НАТИВНОЕ МОДАЛЬНОЕ ОКНО ДЛЯ ДОСЬЕ (HTML5 <dialog>) -->
+    <dialog class="dossier-dialog" id="dossierDialog">
+        <div class="dialog-content">
+            <header class="dialog-header">
+                <span id="dialogCallsign">CALLSIGN</span>
+                <button type="button" id="closeDialogBtn" aria-label="Закрыть">✕</button>
+            </header>
+            <div class="dialog-body" id="dialogBody">
+                <!-- Сюда JS будет подставлять данные выбранного персонажа -->
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

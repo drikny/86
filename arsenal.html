@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARMORED UNITS // 86 Tactical Terminal</title>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="arsenal-grid" id="arsenalPage">
+
+        <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ (Идентична index.html для бесшовного перехода) -->
+        <header class="hud-top">
+            <div class="hud-status">
+                <span class="signal-indicator"></span>
+                <span>ARMORY DB // SCHEMATICS</span>
+            </div>
+
+            <h1 class="hud-title">EIGHTY-SIX // MECHA HANGAR</h1>
+
+            <div class="hud-controls">
+                <span class="zone-tag">CLEARANCE: LEVEL 4</span>
+            </div>
+        </header>
+
+        <!-- 2. ЦЕНТРАЛЬНАЯ СЦЕНА: СЛАЙД-ШОУ ТЕХНИКИ -->
+        <main class="hangar-stage" id="hangarStage" data-faction="republic">
+
+            <div class="hangar-slides">
+
+                <!-- Слайд 1: Джаггернаут -->
+                <article class="hangar-slide active" data-faction="republic">
+                    <div class="slide-visual">
+                        <img src="assets/juggernaut.jpg" alt="M1A4 Juggernaut">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">M1A4 // SAN MAGNOLIA</span>
+                        <h2>Джаггернаут</h2>
+                        <p class="mecha-desc">
+                            Четырёхногий шагоход Республики. Официально числится «беспилотным дроном», но управляется
+                            пилотами 86-го сектора. Из-за тонкой алюминиевой брони получил прозвище «ходячий гроб».
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>57-мм гладкоствольная пушка, 2× пулемёта 12.7
+                                    мм</strong></li>
+                            <li><span>Мобильность:</span> <strong>Высокая прыгучесть, тросовые «кошки»</strong></li>
+                            <li><span>Защита:</span> <strong>Минимальная (упор на уклонение)</strong></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Слайд 2: Регинлейв -->
+                <article class="hangar-slide" data-faction="federation">
+                    <div class="slide-visual">
+                        <img src="assets/reginleif.jpg" alt="XM2 Reginleif">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">XM2 // GIAD FEDERATION</span>
+                        <h2>Регинлейв</h2>
+                        <p class="mecha-desc">
+                            Штурмовой шагоход третьего поколения, спроектированный Федерацией Гиад на основе боевого
+                            опыта эскадрильи «Спирхед». Способен на равных сражаться с тяжёлыми единицами Легиона.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>88-мм пушка, высокочастотные клинки</strong></li>
+                            <li><span>Мобильность:</span> <strong>Экстремальная (высокие перегрузки для пилота)</strong>
+                            </li>
+                            <li><span>Защита:</span> <strong>Облегчённая композитная броня</strong></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Слайд 3: Легион (Амайзе) -->
+                <article class="hangar-slide" data-faction="legion">
+                    <div class="slide-visual">
+                        <img src="assets/ameise.jpg" alt="Ameise Legion Unit">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">SCOUT TYPE // LEGION</span>
+                        <h2>Амайзе (Ameise)</h2>
+                        <p class="mecha-desc">
+                            Быстрый разведывательный юнит автономной армии «Легион». Обнаруживает позиции эскадрильи и
+                            наводит дальнобойную артиллерию.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>Спаренные 14-мм противопехотные пулемёты</strong></li>
+                            <li><span>Мобильность:</span> <strong>Высокая скорость на пересечённой местности</strong>
+                            </li>
+                            <li><span>Особенность:</span> <strong>Нейросетевой процессор на базе мозга человека</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Панель управления слайдером -->
+            <div class="hangar-controls">
+                <button type="button" class="tactical-btn" id="prevSlideBtn">&larr; ПРЕД. ЕДИНИЦА</button>
+                <div class="slide-progress">
+                    <span id="slideCounter">01 / 03</span>
+                </div>
+                <button type="button" class="tactical-btn" id="nextSlideBtn">СЛЕД. ЕДИНИЦА &rarr;</button>
+            </div>
+
+        </main>
+
+        <!-- 3. НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (Идентична index.html) -->
+        <nav class="hud-bottom" aria-label="Разделы архива">
+            <a href="index.html" class="nav-node">00 // ТЕРМИНАЛ</a>
+            <a href="squadron.html" class="nav-node">01 // ЭСКАДРИЛЬЯ</a>
+            <a href="arsenal.html" class="nav-node active">02 // АНГАР МЕХОВ</a>
+            <a href="world.html" class="nav-node">03 // ХРОНИКА ВОЙНЫ</a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
