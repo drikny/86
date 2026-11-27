@@ -58,7 +58,7 @@ body {
 
 /* Режимы фокуса (будем переключать классами через JS) */
 .terminal-grid.focus-republic { grid-template-columns: 75fr 25fr; }
-.terminal-grid.focus-sector86 { grid-template-columns: 20fr 80fr; }
+.terminal-grid.focus-sector86 { grid-template-columns: 24fr 76fr; }
 
 /* 3. ВЕРХНЯЯ И НИЖНЯЯ ПАНЕЛИ HUD */
 .hud-top {
@@ -165,11 +165,6 @@ body {
   border-right: 3px solid var(--sec-accent);
 }
 
-/* Чуть увеличим ширину сжатой колонки (24fr вместо 20fr), чтобы карточка не ломалась */
-.terminal-grid.focus-sector86 {
-  grid-template-columns: 24fr 76fr;
-}
-
 .handler-card {
   margin: auto 0;
   background: var(--rep-surface);
@@ -241,6 +236,8 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   transition: opacity 0.35s ease, transform 0.35s ease;
+  white-space: nowrap;
+  overflow:hidden;
 }
 
 .telemetry-row {
@@ -320,126 +317,6 @@ body {
   pointer-events: none;
 }
 
-.handler-card img {
-  width: 110px;
-  height: 145px;
-  object-fit: cover;
-  object-position: top;
-}
-
-.open-dossier {
-  margin-top: 12px;
-  padding: 8px 16px;
-  background: var(--rep-text);
-  color: #fff;
-  border: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-/* Консоль телеметрии штаба Сан-Магнолии */
-.republic-telemetry {
-  background: var(--rep-surface);
-  border: 1px solid rgba(24, 32, 44, 0.1);
-  border-left: 4px solid var(--rep-accent);
-  padding: 16px 20px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-}
-
-.telemetry-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  font-weight: 700;
-  color: var(--rep-accent);
-}
-
-/* Живая волна синхронизации */
-.raid-waveform {
-  display: flex;
-  align-items: flex-end;
-  gap: 5px;
-  height: 22px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(24, 32, 44, 0.1);
-}
-
-.raid-waveform span {
-  flex: 1;
-  background: var(--rep-accent);
-  opacity: 0.65;
-  animation: wave-sync 1.2s ease-in-out infinite alternate;
-}
-
-.raid-waveform span:nth-child(2n) { animation-delay: 0.2s; }
-.raid-waveform span:nth-child(3n) { animation-delay: 0.45s; }
-.raid-waveform span:nth-child(4n) { animation-delay: 0.7s; }
-
-@keyframes wave-sync {
-  0%   { height: 25%; opacity: 0.35; }
-  100% { height: 100%; opacity: 0.9; }
-}
-
-.telemetry-list {
-  list-style: none;
-  display: grid;
-  gap: 6px;
-  font-size: 0.72rem;
-  color: #475569;
-}
-
-.telemetry-list li {
-  display: flex;
-  justify-content: space-between;
-}
-
-.telemetry-list strong {
-  color: var(--rep-text);
-}
-
-/* Центрируем карточку куратора в левой колонке и оформляем штаб */
-.zone-republic {
-  background:
-    linear-gradient(rgba(24, 32, 44, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24, 32, 44, 0.04) 1px, transparent 1px),
-    var(--rep-bg);
-  background-size: 32px 32px;
-}
-
-.handler-card {
-  margin: auto 0; /* Оставляет карточку ровно по центру по вертикали */
-  background: var(--rep-surface);
-  padding: 20px;
-  display: flex;
-  flex-direction: row; /* Возвращаем горизонтальную раскладку: фото слева, текст справа */
-  gap: 20px;
-  align-items: center;
-  border-left: 4px solid var(--rep-accent);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.handler-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(24, 32, 44, 0.12);
-}
-
-.handler-card img {
-  width: 155px;        /* Вертикальные пропорции под портрет */
-  height: 215px;
-  flex-shrink: 0;      /* Запрещаем картинке сжиматься, если текст длинный */
-  object-fit: cover;
-  object-position: top;
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-
 /* Правая зона: 86-й сектор */
 .zone-sector86 {
   grid-area: sector86;
@@ -454,17 +331,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Объявляем контейнер для расчёта единиц cqi */
+  container-type: inline-size;
 }
 
 .card-fan {
   position: relative;
-  /* Параметры по умолчанию (Режим СИНХРОНИЗАЦИЯ — веер) */
-  --card-w: 250px;
-  --card-h: 360px;
-  --spread: 85px;
+  /* Режим СИНХРОНИЗАЦИЯ (веер) — тоже подстраивается под ширину экрана */
+  --card-w: clamp(190px, 22cqi, 255px);
+  --card-h: calc(var(--card-w) * 1.44);
+  --spread: clamp(60px, 7.5cqi, 90px);
   --angle: 7deg;
   --arc: 10px;
-  --push-dist: 145px;
+  --push-dist: clamp(100px, 12cqi, 150px);
 
   width: var(--card-w);
   height: var(--card-h);
@@ -472,24 +351,25 @@ body {
   transition: width 0.45s ease, height 0.45s ease;
 }
 
-/* Узкая зона (Фокус на Сан-Магнолии) -> Карточки собираются в плотную стопку */
+/* Узкая зона (Фокус на Сан-Магнолии) -> Стопка */
 .terminal-grid.focus-republic .card-fan {
-  --card-w: 205px;
-  --card-h: 300px;
+  --card-w: clamp(160px, 42cqi, 210px);
+  --card-h: calc(var(--card-w) * 1.45);
   --spread: 12px;
   --angle: 2.5deg;
   --arc: 2px;
-  --push-dist: 30px;
+  --push-dist: 28px;
 }
 
-/* Широкая зона (Фокус на 86-м секторе) -> Карточки встают в ровный ряд */
+/* Широкая зона (Фокус на 86-м секторе) -> Ровный ряд без выхода за края */
 .terminal-grid.focus-sector86 .card-fan {
-  --card-w: 205px;
-  --card-h: 325px;
-  --spread: 220px; /* Шаг чуть больше ширины карты — встают ровно бок о бок */
+  --card-w: clamp(140px, 16.5cqi, 215px);
+  --card-h: calc(var(--card-w) * 1.55);
+  /* Шаг = ширина карты + небольшой зазор (1.5% от ширины контейнера) */
+  --spread: calc(var(--card-w) + clamp(10px, 1.5cqi, 22px));
   --angle: 0deg;
   --arc: 0px;
-  --push-dist: 0px; /* В ровном ряду раздвигать соседей не нужно */
+  --push-dist: 0px;
 }
 
 .fan-item {
@@ -592,11 +472,17 @@ body {
 
 .comms-quote {
   font-size: 0.88rem;
+  line-height: 1.4;
+  min-height: calc(1.4em * 2);
   color: #cbd5e1;
   font-style: italic;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
+}
+
+.terminal-grid.focus-republic .raid-comms {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 #nextQuoteBtn {
@@ -788,7 +674,8 @@ body {
 }
 
 .terminal-grid,
-.arsenal-grid {
+.arsenal-grid,
+.world-grid {
   view-transition-name: main-stage;
 }
 
@@ -1076,4 +963,319 @@ body {
 .nav-node.active::after {
   content: " ]";
   color: var(--sec-accent);
+}
+
+.nav-divider {
+  width:1px;
+  height:18px;
+  background:var(--border-hud);
+}
+
+/* =========================================================
+   10. ОБНОВЛЁННАЯ НАВИГАЦИЯ И СТРАНИЦА ХРОНИКИ (world.html)
+   ========================================================= */
+
+/* Разделитель и мета-кнопка для MEDIA & OST в нижней панели */
+.nav-meta {
+  border:1px dashed rgba(255, 255, 255, 0.22);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  color:#94a3b8;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.nav-meta:hover,
+.nav-meta.active {
+  border-color:var(--sec-assent);
+  color:#fff;
+  background:rgba(255,29,72,0.14);
+}
+
+/* Включаем плавную анимацию высоты до auto для тегов <details> */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* Сетка страницы Хроники (верх/низ фиксированы, центр скроллится) */
+.world-grid {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: 56pz 1fr 52px;
+  grid-template-areas:
+    "top"
+    "stage"
+    "bottom";
+}
+
+.world-stage {
+  grid-area: stage;
+  position: relative;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background-color: var(--sec-bg);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(255, 29, 72, 0.08), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px)
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    /* Тонкий кастомный скроллбар */
+    scrollbar-width: thin;
+    scrollbar-color: var(--sec-accent) transparent;
+}
+
+/* Красная полоса прогресса чтения (CSS Scroll-Driven Animation) */
+.scroll-progress {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--sec-accent);
+  box-shadow: 0 0 10px var(--sec-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 30;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: read-progress linear both;
+    animation-timeline: scroll(nearest block);
+  }
+}
+
+@keyframes read-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Двухколоночный макет контента */
+.world-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 48px 80px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.world-intro {
+  margin-bottom: 36px;
+}
+
+.world-intro h2 {
+  font-size: 2.3rem;
+  margin: 6px 0 12px;
+}
+
+.world-intro p {
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 56ch;
+}
+
+/* Вертикальная шкала времени */
+.timeline-list {
+  list-style: none;
+  position: relative;
+  padding-left: 28px;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: 28px;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--sec-surface);
+  border: 1px solid var(--border-hud);
+  padding: 22px 26px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: border-color 0.25s;
+}
+
+.timeline-item:hover {
+  border-color: var(--sec-accent);
+}
+
+/* Красный маркер на линии времени */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 26px;
+  width: 12px;
+  height: 12px;
+  background: var(--sec-bg);
+  border: 2px solid var(--sec-accent);
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.55);
+}
+
+/* Плавное появление карточек при прокрутке (CSS View Timeline) */
+@supports (animation-timeline: view()) {
+  .timeline-item {
+    animation: reveal-event linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+  }
+}
+
+@keyframes reveal-event {
+  from {
+    opacity: 0.2;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline-date {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--sec-accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.timeline-item h3 {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.timeline-item p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+/* Правая закреплённая колонка с аккордеонами */
+.lore-col {
+  position: sticky;
+  top: 44px;
+}
+
+.lore-panel {
+  background: rgba(21, 25, 33, 0.85);
+  border: 1px solid var(--border-hud);
+  border-top: 3px solid var(--sec-accent);
+  padding: 24px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.lore-panel h3 {
+  font-size: 1.45rem;
+  margin: 6px 0 18px;
+}
+
+.lore-accordion {
+  border-top: 1px solid var(--border-hud);
+}
+
+.lore-accordion summary {
+  list-style: none;
+  padding: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.lore-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.lore-accordion summary::after {
+  content: "+";
+  color: var(--sec-accent);
+  font-size: 1.1rem;
+  transition: transform 0.25s ease;
+}
+
+.lore-accordion[open] summary {
+  color: var(--sec-accent);
+}
+
+.lore-accordion[open] summary::after {
+  transform: rotate(45deg);
+}
+
+/* Плавная анимация раскрытия <details> на чистом CSS */
+.lore-accordion::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 0.35s allow-discrete;
+}
+
+.lore-accordion[open]::details-content {
+  block-size: auto;
+}
+
+.lore-body {
+  padding-bottom: 16px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+/* Шапка карточки события с тегом источника */
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.timeline-meta .timeline-date {
+  margin-bottom: 0;
+}
+
+.timeline-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border: 1px solid var(--border-hud);
+  color: #94a3b8;
+}
+
+.timeline-tag.tag-alert {
+  border-color: rgba(225, 29, 72, 0.5);
+  color: #fda4af;
+  background: rgba(225, 29, 72, 0.1);
+}
+
+/* Внутримировая приписка внизу карточки */
+.timeline-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+}
+
+/* Эффект цензуры (раскрывается при наведении) */
+.redacted {
+  background: #07090b;
+  color: transparent;
+  border-bottom: 1px dashed var(--sec-accent);
+  padding: 1px 6px;
+  cursor: help;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.redacted:hover {
+  background: rgba(225, 29, 72, 0.18);
+  color: #fecdd3;
 }

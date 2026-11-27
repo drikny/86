@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAR CHRONICLE // 86 Tactical Terminal</title>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="world-grid" id="worldPage">
+
+        <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ HUD -->
+        <header class="hud-top">
+            <div class="hud-status">
+                <span class="signal-indicator"></span>
+                <span>ARCHIVE DB // DECLASSIFIED</span>
+            </div>
+
+            <h1 class="hud-title">EIGHTY-SIX // WAR CHRONICLE</h1>
+
+            <div class="hud-controls">
+                <span class="zone-tag">TIMELINE: 2139 — 2149</span>
+            </div>
+        </header>
+
+        <!-- 2. ПРОКРУЧИВАЕМАЯ СЦЕНА АРХИВА -->
+        <main class="world-stage">
+            <!-- Полоса прогресса чтения (управляется чистым CSS от скролла) -->
+            <div class="scroll-progress" aria-hidden="true"></div>
+
+            <div class="world-content">
+
+                <!-- ЛЕВАЯ КОЛОНКА: ХРОНОЛОГИЯ ВОЙНЫ -->
+                <section class="timeline-col" aria-label="Хронология событий">
+                    <div class="world-intro">
+                        <span class="zone-tag">CLASSIFIED LOG // SAN MAGNOLIA CONFLICT</span>
+                        <h2>Хроника десятилетней войны</h2>
+                        <p>Сравнительный архив официальных сводок Республики и рассекреченных данных передовой. Наведите
+                            на <span class="redacted">закрытые фрагменты</span>, чтобы снять гриф цензуры.</p>
+                    </div>
+
+                    <ol class="timeline-list">
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2139 // НАЧАЛО</span>
+                                <span class="timeline-tag">АРХИВ РЕСПУБЛИКИ</span>
+                            </div>
+                            <h3>Блицкриг «Легиона»</h3>
+                            <p>Империя Гиад бросает против соседей армию полностью автономных машин. Регулярная армия
+                                Сан-Магнолии, не готовая к войне против беспилотных роёв, разбита за две недели. Страна
+                                откатывается к столице и в спешке строит оборонительный периметр.</p>
+                            <div class="timeline-note">// СВОДКА ШТАБА: Линия фронта стабилизирована по границе 85-го
+                                района.</div>
+                        </li>
+
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2140 // УКАЗ №6609</span>
+                                <span class="timeline-tag tag-alert">ЦЕНЗУРА СНЯТА</span>
+                            </div>
+                            <h3>Стена Гран-Мюр и «восемьдесят шестые»</h3>
+                            <p>Чтобы избежать паники среди правящего большинства Альба, правительство объявляет граждан
+                                других кровей «вражескими пособниками». Их имущество конфискуют, а самих людей выселяют
+                                за стену — в несуществующий 86-й сектор. Им обещают вернуть гражданство через 5 лет
+                                службы, <span class="redacted">но приказ предписывает не возвращать живым ни одного
+                                    пилота</span>.</p>
+                            <div class="timeline-note">// ОФИЦИАЛЬНАЯ ПОЗИЦИЯ: «Потерь среди людей нет — фронт держат
+                                беспилотные дроны».</div>
+                        </li>
+
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2143 // ЗАТИШЬЕ</span>
+                                <span class="timeline-tag tag-alert">ОШИБКА РАЗВЕДКИ</span>
+                            </div>
+                            <h3>Падение Империи и миф об отключении</h3>
+                            <p>Империя Гиад рушится изнутри в ходе революции, но Легион продолжает воевать без хозяев.
+                                Пропаганда Республики празднует скорую победу: ресурс процессоров врага рассчитан на 6
+                                лет, а значит, война сама закончится через пару лет. <span class="redacted">На деле
+                                    Легион начал копировать мозги павших солдат, сделав свою армию бессмертной</span>.
+                            </p>
+                            <div class="timeline-note">// ПЕРЕХВАТ ПЕРЕДОВОЙ: В радиоэфире впервые зафиксированы
+                                «голоса» погибших.</div>
+                        </li>
+
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2148 // СПИРХЕД</span>
+                                <span class="timeline-tag">ЛИЧНОЕ ДЕЛО // HANDLER ONE</span>
+                            </div>
+                            <h3>Куратор, который не отвернулся</h3>
+                            <p>В эскадрилью «Спирхед» — элитный отряд ветеранов, куда сгоняют тех, чей срок службы
+                                подходит к концу — назначают майора Владилену Милизе. В отличие от прежних кураторов,
+                                она отказывается считать бойцов «скотом в человеческом обличье» и впервые узнаёт их
+                                настоящие имена.</p>
+                            <div class="timeline-note">// ИЗ ОТЧЁТА МИЛИЗЕ: «Они сражаются не ради Республики. Они
+                                просто не хотят умирать на коленях».</div>
+                        </li>
+
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2148 // ОСОБАЯ РАЗВЕДКА</span>
+                                <span class="timeline-tag tag-alert">СОВ. СЕКРЕТНО</span>
+                            </div>
+                            <h3>Дорога в один конец</h3>
+                            <p>Оставшихся пятерых бойцов «Спирхед» отправляют в «особую разведывательную миссию» —
+                                эвфемизм для казни в глубоком тылу Легиона, чтобы <span class="redacted">стереть
+                                    свидетелей военных преступлений Республики</span>. Но вместо гибели отряд Шина
+                                прорывает кольцо и выходит к границам новой Федерации Гиад.</p>
+                            <div class="timeline-note">// СТАТУС ЭСКАДРИЛЬИ В РЕЕСТРЕ: Все пять машин числятся
+                                уничтоженными (KIA).</div>
+                        </li>
+
+                        <li class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-date">2149 // КРАХ ИЛЛЮЗИИ</span>
+                                <span class="timeline-tag tag-alert">КРИТИЧЕСКАЯ УГРОЗА</span>
+                            </div>
+                            <h3>Падение стены Гран-Мюр</h3>
+                            <p>Легион выводит на позицию рельсотронную установку «Морфо», способную бить на сотни
+                                километров. За одну ночь «неприступная» стена превращается в руины, а бескровная война
+                                приходит на улицы 85 районов. Выжить Республике удаётся только благодаря вмешательству
+                                Федерации и тех самых 86-х.</p>
+                            <div class="timeline-note">// ИТОГ: Эпоха изоляции Сан-Магнолии завершена.</div>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- ПРАВАЯ КОЛОНКА (ЗАКРЕПЛЕНА): СПРАВОЧНИК МИРА -->
+                <aside class="lore-col" aria-label="Справочник по миру">
+                    <div class="lore-panel">
+                        <span class="zone-tag">DATA ARCHIVE // GLOSSARY</span>
+                        <h3>Контекст и термины</h3>
+
+                        <details class="lore-accordion" name="lore" open>
+                            <summary>Альба, Колората и 86-й сектор</summary>
+                            <div class="lore-body">
+                                <p>Граждане с серебристыми волосами и глазами (Альба) живут в благополучных 85 районах
+                                    за стеной Гран-Мюр. Все остальные (Колората) официально лишены статуса людей — чтобы
+                                    статистика «войны без жертв» выглядела идеально, их существование просто вычеркнули
+                                    из документов.</p>
+                            </div>
+                        </details>
+
+                        <details class="lore-accordion" name="lore">
+                            <summary>Автономная армия «Легион»</summary>
+                            <div class="lore-body">
+                                <p>Беспилотные боевые машины, созданные Империей Гиад для завоевания континента. Внутри
+                                    них работают жидкие микромашины — аналог искусственных мышц, а в тылу развёрнуты
+                                    мобильные заводы «Вайзель», собирающие новых юнитов из обломков. После гибели
+                                    создателей <span class="redacted">приказ на уничтожение всех врагов Империи так и не
+                                        был отменён</span> — армия продолжает войну на автопилоте.</p>
+                            </div>
+                        </details>
+
+                        <details class="lore-accordion" name="lore">
+                            <summary>«Чёрные овцы» и «Пастухи»</summary>
+                            <div class="lore-body">
+                                <p>Чтобы обойти 6-летний лимит работы процессоров, Легион научился копировать структуру
+                                    мозга убитых солдат. Повреждённые копии («Чёрные овцы») бесконечно повторяют
+                                    последнюю мысль человека перед смертью. Целые («Пастухи») сохраняют тактический ум и
+                                    ведут рой в бой как командиры.</p>
+                            </div>
+                        </details>
+
+                        <details class="lore-accordion" name="lore">
+                            <summary>Система синхронизации Para-RAID</summary>
+                            <div class="lore-body">
+                                <p>Квантовая нейросвязь, соединяющая коллективное бессознательное куратора и пилотов.
+                                    Она неуязвима для помех Легиона, но имеет жуткий побочный эффект: при полной
+                                    синхронизации куратор слышит всё, что слышит пилот — <span class="redacted">включая
+                                        голоса мёртвых, которых улавливает Шин</span>.</p>
+                            </div>
+                        </details>
+
+                        <details class="lore-accordion" name="lore">
+                            <summary>Федерация Гиад</summary>
+                            <div class="lore-body">
+                                <p>Молодое демократическое государство, сменившее павшую Империю. Федерация даёт
+                                    выжившим 86-м гражданство и мирную жизнь, но на её границах всё так же бушует Легион
+                                    — и вчерашние дети-солдаты понимают, что больше не умеют жить без передовой.</p>
+                            </div>
+                        </details>
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+
+        <!-- 3. НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+        <nav class="hud-bottom" aria-label="Разделы архива">
+            <a href="index.html" class="nav-node">00 // ТЕРМИНАЛ</a>
+            <a href="arsenal.html" class="nav-node">01 // АНГАР МЕХОВ</a>
+            <a href="world.html" class="nav-node active">02 // ХРОНИКА ВОЙНЫ</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="media.html" class="nav-node nav-meta">EXT // MEDIA &amp; OST</a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
