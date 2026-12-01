@@ -25,15 +25,11 @@
 
         <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ (Идентична index.html для бесшовного перехода) -->
         <header class="hud-top">
-            <div class="hud-status">
-                <span class="signal-indicator"></span>
-                <span>ARMORY DB // SCHEMATICS</span>
-            </div>
-
-            <h1 class="hud-title">EIGHTY-SIX // MECHA HANGAR</h1>
-
-            <div class="hud-controls">
-                <span class="zone-tag">CLEARANCE: LEVEL 4</span>
+            <div class="hud-controls" id="hangarFilters">
+                <button type="button" data-filter="all" class="active">ВСЕ</button>
+                <button type="button" data-filter="republic">САН-МАГНОЛИЯ</button>
+                <button type="button" data-filter="federation">ФЕДЕРАЦИЯ</button>
+                <button type="button" data-filter="legion">ЛЕГИОН</button>
             </div>
         </header>
 
@@ -42,7 +38,7 @@
 
             <div class="hangar-slides">
 
-                <!-- Слайд 1: Джаггернаут -->
+                <!-- 1. Джаггернаут (Республика) -->
                 <article class="hangar-slide active" data-faction="republic">
                     <div class="slide-visual">
                         <img src="assets/juggernaut.jpg" alt="M1A4 Juggernaut">
@@ -63,7 +59,7 @@
                     </div>
                 </article>
 
-                <!-- Слайд 2: Регинлейв -->
+                <!-- 2. Регинлейв (Федерация) -->
                 <article class="hangar-slide" data-faction="federation">
                     <div class="slide-visual">
                         <img src="assets/reginleif.jpg" alt="XM2 Reginleif">
@@ -84,7 +80,30 @@
                     </div>
                 </article>
 
-                <!-- Слайд 3: Легион (Амайзе) -->
+                <!-- 3. Ванагандр (Федерация) -->
+                <article class="hangar-slide" data-faction="federation">
+                    <div class="slide-visual">
+                        <img src="assets/vanagandr.jpg" alt="M4A3 Vánagandr">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">M4A3 // GIAD FEDERATION</span>
+                        <h2>Ванагандр</h2>
+                        <p class="mecha-desc">
+                            Основной боевой шагоход регулярной армии Федерации. Тяжёлая и надёжная машина, созданная
+                            для лобовых столкновений с бронетанковыми соединениями Легиона.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>120-мм гладкоствольное орудие, тяжёлые
+                                    пулемёты</strong></li>
+                            <li><span>Мобильность:</span> <strong>Средняя, высокая устойчивость при стрельбе</strong>
+                            </li>
+                            <li><span>Защита:</span> <strong>Многослойная композитная броня, защищённая кабина</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 4. Амайзе (Легион) -->
                 <article class="hangar-slide" data-faction="legion">
                     <div class="slide-visual">
                         <img src="assets/ameise.jpg" alt="Ameise Legion Unit">
@@ -106,6 +125,94 @@
                     </div>
                 </article>
 
+                <!-- 5. Граувольф (Легион) -->
+                <article class="hangar-slide" data-faction="legion">
+                    <div class="slide-visual">
+                        <img src="assets/grauwolf.jpg" alt="Grauwolf Legion Unit">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">ASSAULT TYPE // LEGION</span>
+                        <h2>Граувольф (Grauwolf)</h2>
+                        <p class="mecha-desc">
+                            Высокомобильный штурмовик ближнего боя. Навязывает дуэли на сверхмалой дистанции и легко
+                            догоняет «Джаггернауты» даже на пересечённой местности.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>2× высокочастотных клинка, 76-мм пушка, ПТУР</strong>
+                            </li>
+                            <li><span>Мобильность:</span> <strong>Реактивные ускорители и шесть опорных
+                                    конечностей</strong></li>
+                            <li><span>Тактика:</span> <strong>Прорыв флангов и стремительное сближение</strong></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 6. Лёве (Легион) -->
+                <article class="hangar-slide" data-faction="legion">
+                    <div class="slide-visual">
+                        <img src="assets/lowe.webp" alt="Löwe Legion Unit">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">HEAVY TANK // LEGION</span>
+                        <h2>Лёве (Löwe)</h2>
+                        <p class="mecha-desc">
+                            Основная ударная сила Легиона — тяжёлый шагающий танк. Его лобовая броня не пробивается
+                            57-мм пушками Республики, вынуждая 86-х заходить в борт или корму.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>120-мм танковая пушка, зенитный пулемёт</strong></li>
+                            <li><span>Защита:</span> <strong>Тяжёлая разнесённая броня</strong></li>
+                            <li><span>Уязвимость:</span> <strong>Низкая скорость поворота башни в ближнем бою</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 7. Динозаврия (Легион) -->
+                <article class="hangar-slide" data-faction="legion">
+                    <div class="slide-visual">
+                        <img src="assets/dinosauria.jpg" alt="Dinosauria Legion Unit">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">SUPER-HEAVY // SHEPHERD</span>
+                        <h2>Динозаврия (Dinosauria)</h2>
+                        <p class="mecha-desc">
+                            Сверхтяжёлая осадная крепость, в которой обычно размещаются командиры уровня «Пастух».
+                            Именно в такой машине Шин столкнулся с призраком своего брата Рея.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>155-мм главное орудие, 2× вспомогательные 75-мм
+                                    пушки</strong></li>
+                            <li><span>Бронирование:</span> <strong>Сверхтяжёлое (выдерживает прямые попадания
+                                    артиллерии)</strong></li>
+                            <li><span>Статус:</span> <strong>Командный юнит прорыва укрепрайонов</strong></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 8. Морфо (Легион) -->
+                <article class="hangar-slide" data-faction="legion">
+                    <div class="slide-visual">
+                        <img src="assets/morpho.jpg" alt="Morpho Railgun Unit">
+                    </div>
+                    <div class="slide-info">
+                        <span class="mecha-badge">RAILGUN // SPECIAL CLASS</span>
+                        <h2>Морфо (Morpho)</h2>
+                        <p class="mecha-desc">
+                            Гигантская самоходная рельсотронная установка, разрушившая стену Гран-Мюр. Снаряды
+                            разгоняются до гиперзвуковой скорости и поражают цели на дистанции до 400 км.
+                        </p>
+                        <ul class="mecha-specs-list">
+                            <li><span>Вооружение:</span> <strong>800-мм электромагнитный рельсотрон, рой
+                                    ПВО-дронов</strong></li>
+                            <li><span>Шасси:</span> <strong>Многосекционная платформа на железнодорожном и шагающем
+                                    ходу</strong></li>
+                            <li><span>Угроза:</span> <strong>Стратегическая (уничтожение городов за линией
+                                    фронта)</strong></li>
+                        </ul>
+                    </div>
+                </article>
+
             </div>
 
             <!-- Панель управления слайдером -->
@@ -122,7 +229,7 @@
         <!-- 3. НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (Идентична index.html) -->
         <nav class="hud-bottom" aria-label="Разделы архива">
             <a href="index.html" class="nav-node">00 // ТЕРМИНАЛ</a>
-            <a href="arsenal.html" class="nav-node">01 // АНГАР МЕХОВ</a>
+            <a href="arsenal.html" class="nav-node active">01 // АНГАР МЕХОВ</a>
             <a href="world.html" class="nav-node">02 // ХРОНИКА ВОЙНЫ</a>
             <span class="nav-divider" aria-hidden="true"></span>
             <a href="media.html" class="nav-node nav-meta">EXT // MEDIA &amp; OST</a>

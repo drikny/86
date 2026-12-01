@@ -10,7 +10,8 @@
   --sec-bg: #0b0d10;
   --sec-surface: #151921;
   --sec-text: #e2e8f0;
-  --sec-accent: #e11d48; /* Цвет паучьих лилий и визоров */
+  --sec-accent: #e11d48;
+  /* Цвет паучьих лилий и визоров */
 
   --border-hud: rgba(255, 255, 255, 0.12);
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
@@ -23,7 +24,10 @@
 }
 
 /* Военный рубленый стиль для всех заголовков */
-h1, h2, h3, .hud-title {
+h1,
+h2,
+h3,
+.hud-title {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -39,7 +43,8 @@ body {
   background: var(--sec-bg);
   color: var(--sec-text);
   font-family: var(--font-sans);
-  overflow: hidden; /* Жёстко убираем скролл страницы */
+  overflow: hidden;
+  /* Жёстко убираем скролл страницы */
 }
 
 /* 2. СЕТКА КАБИНЫ (CSS Grid Areas) */
@@ -57,8 +62,13 @@ body {
 }
 
 /* Режимы фокуса (будем переключать классами через JS) */
-.terminal-grid.focus-republic { grid-template-columns: 75fr 25fr; }
-.terminal-grid.focus-sector86 { grid-template-columns: 24fr 76fr; }
+.terminal-grid.focus-republic {
+  grid-template-columns: 75fr 25fr;
+}
+
+.terminal-grid.focus-sector86 {
+  grid-template-columns: 24fr 76fr;
+}
 
 /* 3. ВЕРХНЯЯ И НИЖНЯЯ ПАНЕЛИ HUD */
 .hud-top {
@@ -94,9 +104,17 @@ body {
   transition: 0.2s;
 }
 
-.hud-controls button[data-focus="republic"] { --btn-color: #3b82f6; }
-.hud-controls button[data-focus="split"]    { --btn-color: #e2e8f0; }
-.hud-controls button[data-focus="sector86"] { --btn-color: #e11d48; }
+.hud-controls button[data-focus="republic"] {
+  --btn-color: #3b82f6;
+}
+
+.hud-controls button[data-focus="split"] {
+  --btn-color: #e2e8f0;
+}
+
+.hud-controls button[data-focus="sector86"] {
+  --btn-color: #e11d48;
+}
 
 .hud-controls button:hover,
 .hud-controls button.active {
@@ -114,6 +132,8 @@ body {
 
 .hud-bottom {
   grid-area: bottom;
+  height: 52px;
+  min-height: 52px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -134,6 +154,10 @@ body {
 .nav-node:hover,
 .nav-node.active {
   color: var(--sec-accent);
+}
+
+.nav-node.active {
+  cursor: default;
 }
 
 /* 4. ДВЕ КОНТРАСТНЫЕ ЗОНЫ */
@@ -237,7 +261,7 @@ body {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   transition: opacity 0.35s ease, transform 0.35s ease;
   white-space: nowrap;
-  overflow:hidden;
+  overflow: hidden;
 }
 
 .telemetry-row {
@@ -266,13 +290,28 @@ body {
   animation: wave-sync 1.2s ease-in-out infinite alternate;
 }
 
-.raid-waveform span:nth-child(2n) { animation-delay: 0.2s; }
-.raid-waveform span:nth-child(3n) { animation-delay: 0.45s; }
-.raid-waveform span:nth-child(4n) { animation-delay: 0.7s; }
+.raid-waveform span:nth-child(2n) {
+  animation-delay: 0.2s;
+}
+
+.raid-waveform span:nth-child(3n) {
+  animation-delay: 0.45s;
+}
+
+.raid-waveform span:nth-child(4n) {
+  animation-delay: 0.7s;
+}
 
 @keyframes wave-sync {
-  0%   { height: 25%; opacity: 0.35; }
-  100% { height: 100%; opacity: 0.9; }
+  0% {
+    height: 25%;
+    opacity: 0.35;
+  }
+
+  100% {
+    height: 100%;
+    opacity: 0.9;
+  }
 }
 
 .telemetry-list {
@@ -380,9 +419,7 @@ body {
 
   transform-origin: bottom center;
   transform:
-    translateX(calc(var(--offset) * var(--spread) + var(--push)))
-    translateY(calc(abs(var(--offset)) * var(--arc)))
-    rotate(calc(var(--offset) * var(--angle)));
+    translateX(calc(var(--offset) * var(--spread) + var(--push))) translateY(calc(abs(var(--offset)) * var(--arc))) rotate(calc(var(--offset) * var(--angle)));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: calc(10 - abs(var(--offset)));
 }
@@ -392,15 +429,13 @@ body {
   --push: calc(var(--push-dist) * -1);
 }
 
-.fan-item:hover ~ .fan-item {
+.fan-item:hover~.fan-item {
   --push: var(--push-dist);
 }
 
 .fan-item:hover {
   transform:
-    translateX(calc(var(--offset) * var(--spread)))
-    translateY(0)
-    rotate(0deg);
+    translateX(calc(var(--offset) * var(--spread))) translateY(0) rotate(0deg);
   z-index: 20;
 }
 
@@ -428,7 +463,8 @@ body {
 
 .pilot-card img {
   width: 100%;
-  height: 75%; /* Процентная высота, чтобы фото красиво подстраивалось под размер карты */
+  height: 75%;
+  /* Процентная высота, чтобы фото красиво подстраивалось под размер карты */
   object-fit: cover;
   object-position: top;
 }
@@ -460,7 +496,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 0; /* Защита от растягивания flex-контейнера длинным текстом */
+  min-width: 0;
+  /* Защита от растягивания flex-контейнера длинным текстом */
 }
 
 .comms-sender {
@@ -498,7 +535,8 @@ body {
   color: var(--sec-text);
   border: 1px solid var(--sec-accent);
   padding: 24px;
-  width: min(740px, 92vw); /* Чуть расширили окно, чтобы тексту справа было свободно */
+  width: min(740px, 92vw);
+  /* Чуть расширили окно, чтобы тексту справа было свободно */
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
 
   opacity: 0;
@@ -577,7 +615,8 @@ body {
 
 .dossier-layout {
   display: grid;
-  grid-template-columns: 230px 1fr; /* Колонка под полный вертикальный арт */
+  grid-template-columns: 230px 1fr;
+  /* Колонка под полный вертикальный арт */
   gap: 28px;
   align-items: center;
 }
@@ -585,13 +624,17 @@ body {
 .dossier-portrait {
   width: 100%;
   height: auto;
-  max-height: 72vh;              /* Защита от вылезания за край экрана по высоте */
-  aspect-ratio: 736 / 1308;      /* Точные пропорции исходного арта (9:16) */
-  object-fit: contain;           /* Показывает картинку целиком без обрезки */
+  max-height: 72vh;
+  /* Защита от вылезания за край экрана по высоте */
+  aspect-ratio: 736 / 1308;
+  /* Точные пропорции исходного арта (9:16) */
+  object-fit: contain;
+  /* Показывает картинку целиком без обрезки */
   background: #0b0d10;
   border: 1px solid rgba(255, 255, 255, 0.15);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
+
 .dossier-details h3 {
   font-size: 1.45rem;
   margin-bottom: 4px;
@@ -675,7 +718,8 @@ body {
 
 .terminal-grid,
 .arsenal-grid,
-.world-grid {
+.world-grid,
+.media-grid {
   view-transition-name: main-stage;
 }
 
@@ -698,6 +742,7 @@ body {
   from {
     clip-path: inset(0 100% 0 0);
   }
+
   to {
     clip-path: inset(0 0 0 0);
   }
@@ -731,8 +776,13 @@ body {
   transition: background 0.5s ease;
 }
 
-.hangar-stage[data-faction="federation"] { --unit-accent: #38bdf8; }
-.hangar-stage[data-faction="legion"]     { --unit-accent: #a855f7; }
+.hangar-stage[data-faction="federation"] {
+  --unit-accent: #38bdf8;
+}
+
+.hangar-stage[data-faction="legion"] {
+  --unit-accent: #a855f7;
+}
 
 .hangar-slides {
   position: relative;
@@ -796,21 +846,32 @@ body {
 }
 
 /* Каскадный выезд текстовых характеристик */
-.slide-info > * {
+.slide-info>* {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.hangar-slide.active .slide-info > * {
+.hangar-slide.active .slide-info>* {
   opacity: 1;
   transform: translateY(0);
 }
 
-.hangar-slide.active .mecha-badge       { transition-delay: 0.1s; }
-.hangar-slide.active h2                 { transition-delay: 0.18s; }
-.hangar-slide.active .mecha-desc        { transition-delay: 0.26s; }
-.hangar-slide.active .mecha-specs-list  { transition-delay: 0.34s; }
+.hangar-slide.active .mecha-badge {
+  transition-delay: 0.1s;
+}
+
+.hangar-slide.active h2 {
+  transition-delay: 0.18s;
+}
+
+.hangar-slide.active .mecha-desc {
+  transition-delay: 0.26s;
+}
+
+.hangar-slide.active .mecha-specs-list {
+  transition-delay: 0.34s;
+}
 
 .mecha-badge {
   display: inline-block;
@@ -873,6 +934,24 @@ body {
   color: #fff;
 }
 
+.tactical-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Цвета кнопок фильтрации фракций в шапке Ангара */
+.hud-controls button[data-filter="all"]        { --btn-color: #e2e8f0; }
+.hud-controls button[data-filter="republic"]   { --btn-color: #e11d48; }
+.hud-controls button[data-filter="federation"] { --btn-color: #38bdf8; }
+.hud-controls button[data-filter="legion"]     { --btn-color: #a855f7; }
+
+.hud-controls button[data-filter="all"]:hover,
+.hud-controls button[data-filter="all"].active {
+  color: #0b0d10;
+  font-weight: 700;
+}
+
 /* =========================================================
    9. ТАКТИЧЕСКИЙ HUD: СЕТКА, ПУЛЬСАЦИЯ И БЛИКИ КНОПОК
    ========================================================= */
@@ -883,10 +962,13 @@ body {
 }
 
 @keyframes raid-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.75);
   }
+
   50% {
     opacity: 0.7;
     box-shadow: 0 0 0 7px rgba(225, 29, 72, 0);
@@ -936,12 +1018,10 @@ body {
   left: 0;
   width: 45%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.28),
-    transparent
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent);
   transform: translateX(-180%) skewX(-25deg);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -954,21 +1034,30 @@ body {
   transform: translateX(340%) skewX(-25deg);
 }
 
-/* 4. Тактические скобки [ ] у активной ссылки в нижней панели */
-.nav-node.active::before {
+/* 4. Тактические скобки [ ] — место под них зарезервировано всегда, чтобы текст не прыгал */
+.nav-node:not(.nav-meta)::before {
   content: "[ ";
   color: var(--sec-accent);
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 
-.nav-node.active::after {
+.nav-node:not(.nav-meta)::after {
   content: " ]";
   color: var(--sec-accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nav-node.active::before,
+.nav-node.active::after {
+  opacity: 1;
 }
 
 .nav-divider {
-  width:1px;
-  height:18px;
-  background:var(--border-hud);
+  width: 1px;
+  height: 18px;
+  background: var(--border-hud);
 }
 
 /* =========================================================
@@ -977,18 +1066,18 @@ body {
 
 /* Разделитель и мета-кнопка для MEDIA & OST в нижней панели */
 .nav-meta {
-  border:1px dashed rgba(255, 255, 255, 0.22);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
   padding: 4px 12px;
   font-size: 0.78rem;
-  color:#94a3b8;
+  color: #94a3b8;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
 .nav-meta:hover,
 .nav-meta.active {
-  border-color:var(--sec-assent);
-  color:#fff;
-  background:rgba(255,29,72,0.14);
+  border-color: var(--sec-accent);
+  color: #fff;
+  background: rgba(255, 29, 72, 0.14);
 }
 
 /* Включаем плавную анимацию высоты до auto для тегов <details> */
@@ -1000,7 +1089,7 @@ body {
 .world-grid {
   display: grid;
   height: 100dvh;
-  grid-template-rows: 56pz 1fr 52px;
+  grid-template-rows: 56px minmax(0, 1fr) 52px;
   grid-template-areas:
     "top"
     "stage"
@@ -1009,18 +1098,19 @@ body {
 
 .world-stage {
   grid-area: stage;
+  min-height: 0;
   position: relative;
   overflow-y: auto;
   scroll-behavior: smooth;
   background-color: var(--sec-bg);
-  background-image: 
+  background-image:
     radial-gradient(circle at 20% 20%, rgba(255, 29, 72, 0.08), transparent 55%),
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px)
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 44px 44px, 44px 44px;
-    /* Тонкий кастомный скроллбар */
-    scrollbar-width: thin;
-    scrollbar-color: var(--sec-accent) transparent;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  /* Тонкий кастомный скроллбар */
+  scrollbar-width: thin;
+  scrollbar-color: var(--sec-accent) transparent;
 }
 
 /* Красная полоса прогресса чтения (CSS Scroll-Driven Animation) */
@@ -1045,8 +1135,13 @@ body {
 }
 
 @keyframes read-progress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Двухколоночный макет контента */
@@ -1125,6 +1220,7 @@ body {
     opacity: 0.2;
     transform: translateY(28px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1278,4 +1374,324 @@ body {
 .redacted:hover {
   background: rgba(225, 29, 72, 0.18);
   color: #fecdd3;
+}
+
+/* =========================================================
+   11. СТРАНИЦА МЕДИА И OST (media.html)
+   ========================================================= */
+.media-grid {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: 56px minmax(0, 1fr) 52px;
+  grid-template-areas:
+    "top"
+    "stage"
+    "bottom";
+}
+
+.media-stage {
+  grid-area: stage;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap:32px;
+  padding: 28px 40px;
+  align-items: stretch;
+  background-color: var(--sec-bg);
+  background-image:
+    radial-gradient(circle at 75% 40%, rgba(255, 29, 72, 0.08), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* --- Левая колонка: Кинозал --- */
+.cinema-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cinema-header,
+.ost-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.cinema-counter,
+.ost-status {
+  color: var(--sec-accent);
+  letter-spacing: 0.08em;
+}
+
+.cinema-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #07090b;
+  border: 1px solid var(--border-hud);
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+.cinema-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Сохраняет пропорции и для 16:9, и для вертикальных эдитов */
+  background: #05070a;
+  display: block;
+  cursor: pointer;
+}
+
+.cinema-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 48px 28px 22px;
+  background: linear-gradient(to top, rgba(7, 9, 11, 0.92) 15%, transparent);
+  pointer-events: none; /* Не мешает кликать по самому видео для паузы */
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Во время проигрывания прячем подпись, но показываем её при наведении */
+.cinema-viewport.is-playing .cinema-overlay {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.cinema-viewport.is-playing:hover .cinema-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.frame-ep {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--sec-accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.cinema-overlay h2 {
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+.cinema-overlay p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+.cinema-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.frame-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.frame-dot {
+  width: 24px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s, width 0.25s;
+}
+
+.frame-dot.active {
+  width: 42px;
+  background: var(--sec-accent);
+}
+
+/* --- Правая колонка: Аудиодека OST --- */
+.ost-section {
+  background: rgba(21, 25, 33, 0.88);
+  border: 1px solid var(--border-hud);
+  border-top: 3px solid var(--sec-accent);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.visualizer-box {
+  height: 100px;
+  background: #07090b;
+  border: 1px solid var(--border-hud);
+  padding: 6px;
+  position: relative;
+}
+
+#audioVisualizer {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.track-now h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.track-now p {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Кастомный ползунок перемотки */
+.player-seek {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+#seekBar {
+  flex: 1;
+  accent-color: var(--sec-accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.player-controls {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 10px;
+}
+
+.player-btn {
+  background: transparent;
+  border: 1px solid var(--border-hud);
+  color: var(--sec-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.player-btn:hover {
+  border-color: var(--sec-accent);
+  background: rgba(225, 29, 72, 0.16);
+}
+
+.player-btn.play-btn {
+  border-color: var(--sec-accent);
+  background: rgba(225, 29, 72, 0.12);
+  font-weight: 700;
+}
+
+.player-btn.play-btn:hover,
+.player-btn.play-btn.is-playing {
+  background: var(--sec-accent);
+  color: #fff;
+}
+
+/* Панель громкости */
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.mute-btn {
+  background: transparent;
+  border: 1px solid var(--border-hud);
+  color: var(--sec-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  cursor: pointer;
+  min-width: 48px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.mute-btn:hover {
+  border-color: var(--sec-accent);
+}
+
+.mute-btn.is-muted {
+  border-color: var(--sec-accent);
+  background: rgba(225, 29, 72, 0.16);
+  color: #fda4af;
+}
+
+#volumeBar {
+  flex: 1;
+  accent-color: var(--sec-accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.volume-value {
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Плейлист */
+.playlist {
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border-hud);
+  padding-top: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sec-accent) transparent;
+}
+
+.playlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.playlist-item.active {
+  border-color: var(--sec-accent);
+  background: rgba(225, 29, 72, 0.12);
+  color: #fff;
+}
+
+.playlist-item span {
+  color: #64748b;
+  font-size: 0.7rem;
+}
+
+.playlist-item.active span {
+  color: var(--sec-accent);
 }

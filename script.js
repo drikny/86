@@ -181,36 +181,376 @@ if (terminal) {
 const hangarStage = document.getElementById('hangarStage');
 
 if (hangarStage) {
-    const slides = document.querySelectorAll('.hangar-slide');
+    const allSlides = Array.from(document.querySelectorAll('.hangar-slide'));
+    const filterButtons = document.querySelectorAll('[data-filter]');
     const prevBtn = document.getElementById('prevSlideBtn');
     const nextBtn = document.getElementById('nextSlideBtn');
     const counterEl = document.getElementById('slideCounter');
+
+    let visibleSlides = [...allSlides];
     let activeSlide = 0;
 
     function showSlide(index) {
-        // Зацикливаем индекс в обе стороны (работает и для отрицательных чисел)
-        activeSlide = (index + slides.length) % slides.length;
+        if (!visibleSlides.length) return;
 
-        slides.forEach((slide, i) => {
-            slide.classList.toggle('active', i === activeSlide);
+        activeSlide = (index + visibleSlides.length) % visibleSlides.length;
+        const targetSlide = visibleSlides[activeSlide];
+
+        allSlides.forEach((slide) => {
+            slide.classList.toggle('active', slide === targetSlide);
         });
 
-        // Передаём фракцию текущего меха в родительский контейнер для смены подсветки
-        const faction = slides[activeSlide].dataset.faction;
-        hangarStage.dataset.faction = faction;
+        // Меняем акцентную подсветку сцены под фракцию текущего меха
+        hangarStage.dataset.faction = targetSlide.dataset.faction;
 
-        // Форматируем счётчик с ведущим нулём: 01 / 03
+        // Обновляем счётчик под количество машин в текущей выборке
         const currentFormatted = String(activeSlide + 1).padStart(2, '0');
-        const totalFormatted = String(slides.length).padStart(2, '0');
+        const totalFormatted = String(visibleSlides.length).padStart(2, '0');
         counterEl.textContent = `${currentFormatted} / ${totalFormatted}`;
+
+        // Если в фракции только 1 машина (Сан-Магнолия), отключаем кнопки перелистывания
+        const isSingle = visibleSlides.length <= 1;
+        prevBtn.disabled = isSingle;
+        nextBtn.disabled = isSingle;
     }
 
-    prevBtn.addEventListener('click', () => showSlide(activeSlide - 1));
-    nextBtn.addEventListener('click', () => showSlide(activeSlide + 1));
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
 
-    // Бонус: переключение слайдов стрелками с клавиатуры
+            const filter = btn.dataset.filter;
+            visibleSlides = filter === 'all'
+                ? [...allSlides]
+                : allSlides.filter((slide) => slide.dataset.faction === filter);
+
+            showSlide(0);
+        });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (visibleSlides.length > 1) showSlide(activeSlide - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (visibleSlides.length > 1) showSlide(activeSlide + 1);
+    });
+
     document.addEventListener('keydown', (e) => {
+        if (visibleSlides.length <= 1) return;
         if (e.key === 'ArrowRight') showSlide(activeSlide + 1);
         if (e.key === 'ArrowLeft') showSlide(activeSlide - 1);
     });
+
+    showSlide(0);
 }
+
+// =========================================================
+// ЛОГИКА ДЛЯ СТРАНИЦЫ МЕДИА И ЭДИТОВ (media.html)
+// =========================================================
+const mediaStage = document.getElementById('mediaStage');
+
+if (mediaStage) {
+    const EDITS = [
+        {
+            title: 'Undertaker // Spearhead',
+            track: 'Avid',
+            artist: 'SawanoHiroyuki[nZk]:mizuki',
+            tag: '04:10 | ED 01',
+            src: 'assets/edits/edit1.mp4'
+        },
+        {
+            title: '3 Minutes 29 Seconds',
+            track: '3-bun 29-byou',
+            artist: 'Hitorie',
+            tag: '03:29 | OP 01',
+            src: 'assets/edits/edit2.mp4'
+        },
+        {
+            title: 'Borderline // Morpho',
+            track: 'Kyoukaisen',
+            artist: 'amazarashi',
+            tag: '01:30 | OP 02',
+            src: 'assets/edits/edit3.mp4'
+        },
+        {
+            title: 'Hands Up to the Sky',
+            track: 'Hands Up to the Sky',
+            artist: 'SawanoHiroyuki[nZk]:Laco',
+            tag: '03:22 | ED 02',
+            src: 'assets/edits/edit4.mp4'
+        },
+        {
+            title: 'Outside the Wall',
+            track: 'Voices of the Chord',
+            artist: 'Hiroyuki Sawano',
+            tag: '03:49 | OST',
+            src: 'assets/edits/edit5.mp4'
+        },
+        {
+            title: 'The Answer // Reborn',
+            track: 'THE ANSWER',
+            artist: 'Hiroyuki Sawano',
+            tag: '03:48 | OST',
+            src: 'assets/edits/edit6.mp4'
+        },
+        {
+            title: 'Alchemilla // Giad',
+            track: 'Alchemilla',
+            artist: 'Regal Lily',
+            tag: '01:30 | ED 03',
+            src: 'assets/edits/edit7.mp4'
+        },
+        {
+            title: 'Handler One // Finale',
+            track: 'LilaS',
+            artist: 'SawanoHiroyuki[nZk]:Honoka Takahashi',
+            tag: '04:23 | FINAL',
+            src: 'assets/edits/edit8.mp4'
+        }
+    ];
+
+    const video = document.getElementById('editVideo');
+    const viewport = document.getElementById('cinemaViewport');
+    const editCounter = document.getElementById('editCounter');
+    const editTag = document.getElementById('editTag');
+    const editTitle = document.getElementById('editTitle');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+    const audioStatus = document.getElementById('audioStatus');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevTrackBtn = document.getElementById('prevTrackBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeBar = document.getElementById('volumeBar');
+    const volumeValue = document.getElementById('volumeValue');
+    const playlistEl = document.getElementById('playlist');
+    const canvas = document.getElementById('audioVisualizer');
+    const ctx = canvas.getContext('2d');
+
+    let currentEdit = 0;
+    let audioCtx = null;
+    let analyser = null;
+    let dataArray = null;
+
+    function resizeCanvas() {
+        canvas.width = canvas.clientWidth * window.devicePixelRatio;
+        canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function formatTime(sec) {
+        if (!Number.isFinite(sec)) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // --- УПРАВЛЕНИЕ ГРОМКОСТЬЮ ---
+    let savedVolume = Number(localStorage.getItem('86-terminal-volume'));
+    if (!Number.isFinite(savedVolume) || savedVolume < 0 || savedVolume > 1) {
+        savedVolume = 0.8;
+    }
+    let lastNonZeroVolume = savedVolume > 0 ? savedVolume : 0.8;
+
+    function applyVolume(vol) {
+        video.volume = vol;
+        video.muted = vol === 0;
+        volumeBar.value = vol;
+        volumeValue.textContent = `${Math.round(vol * 100)}%`;
+
+        if (vol === 0) {
+            muteBtn.textContent = 'MUTE';
+            muteBtn.classList.add('is-muted');
+        } else {
+            lastNonZeroVolume = vol;
+            muteBtn.textContent = 'VOL';
+            muteBtn.classList.remove('is-muted');
+        }
+        localStorage.setItem('86-terminal-volume', String(vol));
+    }
+
+    applyVolume(savedVolume);
+
+    volumeBar.addEventListener('input', () => {
+        applyVolume(Number(volumeBar.value));
+    });
+
+    muteBtn.addEventListener('click', () => {
+        if (video.muted || video.volume === 0) {
+            applyVolume(lastNonZeroVolume);
+        } else {
+            applyVolume(0);
+        }
+    });
+
+    // --- ПЛЕЙЛИСТ ---
+    EDITS.forEach((item, i) => {
+        const li = document.createElement('li');
+        li.className = 'playlist-item' + (i === 0 ? ' active' : '');
+        li.innerHTML = `<strong>${String(i + 1).padStart(2, '0')} // ${item.track}</strong><span>${item.tag}</span>`;
+        li.addEventListener('click', () => loadEdit(i, true));
+        playlistEl.appendChild(li);
+    });
+
+    function loadEdit(index, autoPlay = false) {
+        currentEdit = (index + EDITS.length) % EDITS.length;
+        const item = EDITS[currentEdit];
+
+        video.src = item.src;
+        editTitle.textContent = item.title;
+        editTag.textContent = `${item.tag} // ${item.track.toUpperCase()}`;
+        editCounter.textContent = `EDIT ${String(currentEdit + 1).padStart(2, '0')} / ${String(EDITS.length).padStart(2, '0')}`;
+        trackTitle.textContent = item.track;
+        trackArtist.textContent = item.artist;
+
+        seekBar.value = 0;
+        currentTimeEl.textContent = '00:00';
+        totalTimeEl.textContent = '00:00';
+        audioStatus.textContent = 'READY';
+        viewport.classList.remove('is-playing');
+        playPauseBtn.textContent = '▶ PLAY';
+        playPauseBtn.classList.remove('is-playing');
+
+        playlistEl.querySelectorAll('.playlist-item').forEach((el, i) => {
+            el.classList.toggle('active', i === currentEdit);
+        });
+
+        if (autoPlay) playVideo();
+    }
+
+    function initAudioEngine() {
+        if (audioCtx) return;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaElementSource(video);
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+    }
+
+    async function playVideo() {
+        initAudioEngine();
+        if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+        }
+        try {
+            await video.play();
+            viewport.classList.add('is-playing');
+            playPauseBtn.textContent = '❚❚ PAUSE';
+            playPauseBtn.classList.add('is-playing');
+            audioStatus.textContent = 'SYNC ACTIVE';
+        } catch {
+            audioStatus.textContent = 'NO VIDEO FILE';
+        }
+    }
+
+    function pauseVideo() {
+        video.pause();
+        viewport.classList.remove('is-playing');
+        playPauseBtn.textContent = '▶ PLAY';
+        playPauseBtn.classList.remove('is-playing');
+        audioStatus.textContent = 'PAUSED';
+    }
+
+    function togglePlay() {
+        if (video.paused) playVideo();
+        else pauseVideo();
+    }
+
+    playPauseBtn.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') {
+            e.preventDefault();
+            togglePlay();
+        }
+    });
+
+    prevTrackBtn.addEventListener('click', () => loadEdit(currentEdit - 1, !video.paused));
+    nextTrackBtn.addEventListener('click', () => loadEdit(currentEdit + 1, !video.paused));
+
+    video.addEventListener('loadedmetadata', () => {
+        totalTimeEl.textContent = formatTime(video.duration);
+    });
+
+    video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        currentTimeEl.textContent = formatTime(video.currentTime);
+        seekBar.value = (video.currentTime / video.duration) * 100;
+    });
+
+    video.addEventListener('ended', () => loadEdit(currentEdit + 1, true));
+
+    video.addEventListener('error', () => {
+        audioStatus.textContent = 'FILE NOT FOUND';
+        viewport.classList.remove('is-playing');
+        playPauseBtn.textContent = '▶ PLAY';
+        playPauseBtn.classList.remove('is-playing');
+    });
+
+    seekBar.addEventListener('input', () => {
+        if (!video.duration) return;
+        video.currentTime = (seekBar.value / 100) * video.duration;
+    });
+
+    // --- ВИЗУАЛИЗАТОР С ПЛАВНОЙ ИНЕРЦИЕЙ СПАДА ---
+    const barCount = 36;
+    const smoothedValues = new Float32Array(barCount).fill(8);
+
+    function drawVisualizer() {
+        requestAnimationFrame(drawVisualizer);
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const gap = 4 * window.devicePixelRatio;
+        const barWidth = (w - gap * (barCount - 1)) / barCount;
+
+        if (analyser && !video.paused) {
+            analyser.getByteFrequencyData(dataArray);
+        }
+
+        for (let i = 0; i < barCount; i++) {
+            const target = analyser && !video.paused ? dataArray[i] : 8;
+
+            // Быстрая атака (0.25) при старте и ударах, плавный спад (0.08) при затухании
+            const smoothFactor = target > smoothedValues[i] ? 0.25 : 0.08;
+            smoothedValues[i] += (target - smoothedValues[i]) * smoothFactor;
+
+            const value = smoothedValues[i];
+            const barHeight = Math.max(4 * window.devicePixelRatio, (value / 255) * h);
+            const x = i * (barWidth + gap);
+            const y = h - barHeight;
+
+            ctx.fillStyle = value > 170 ? '#fb7185' : '#e11d48';
+            ctx.fillRect(x, y, barWidth, barHeight);
+        }
+    }
+
+    loadEdit(0, false);
+    drawVisualizer();
+}
+
+// =========================================================
+// БЛОКИРОВКА ПОВТОРНОГО ПЕРЕХОДА НА АКТИВНУЮ ВКЛАДКУ
+// =========================================================
+document.addEventListener('click', (e) => {
+  const navLink = e.target.closest('.hud-bottom .nav-node');
+  if (!navLink) return;
+
+  const normalizePath = (path) => (path.endsWith('/') ? `${path}index.html` : path);
+  const currentPath = normalizePath(window.location.pathname);
+  const targetPath = normalizePath(new URL(navLink.href).pathname);
+
+  if (navLink.classList.contains('active') || currentPath === targetPath) {
+    e.preventDefault();
+  }
+});

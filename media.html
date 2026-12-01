@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDIA &amp; OST // 86 Archive</title>
+    <link rel="icon" type="image/jpg" href="assets/Untitled-1.png">
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="media-grid" id="mediaPage">
+
+        <!-- 1. ВЕРХНЯЯ ПАНЕЛЬ HUD -->
+        <header class="hud-top">
+            <div class="hud-status">
+                <span class="signal-indicator"></span>
+                <span>OUT-OF-SYSTEM // CINEMA &amp; AUDIO</span>
+            </div>
+
+            <h1 class="hud-title">EIGHTY-SIX // VISUALS &amp; OST</h1>
+
+            <div class="hud-controls">
+                <span class="zone-tag">A-1 PICTURES // SAWANO HIROYUKI</span>
+            </div>
+        </header>
+
+        <!-- 2. ЦЕНТРАЛЬНАЯ СЦЕНА: ЭКРАН ЭДИТОВ + АУДИОДЕКА -->
+        <main class="media-stage" id="mediaStage">
+
+            <!-- ЛЕВАЯ ЧАСТЬ: ЭКРАН ВОСПРОИЗВЕДЕНИЯ ЭДИТА -->
+            <section class="cinema-section" aria-label="Плеер эдитов">
+                <div class="cinema-header">
+                    <span class="zone-tag">VISUAL FEED // AMV &amp; EDITS</span>
+                    <span class="cinema-counter" id="editCounter">EDIT 01 / 03</span>
+                </div>
+
+                <div class="cinema-viewport" id="cinemaViewport">
+                    <video id="editVideo" playsinline preload="metadata"></video>
+                    <div class="cinema-overlay">
+                        <span class="frame-ep" id="editTag">AMV // SPEARHEAD</span>
+                        <h2 id="editTitle">Загрузка...</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРАВАЯ ЧАСТЬ: ПУЛЬТ УПРАВЛЕНИЯ + CANVAS ВИЗУАЛИЗАТОР -->
+            <aside class="ost-section" aria-label="Управление и плейлист">
+                <div class="ost-header">
+                    <span class="zone-tag">SYNC DECK // REALTIME FFT</span>
+                    <span class="ost-status" id="audioStatus">STANDBY</span>
+                </div>
+
+                <!-- Живой визуализатор частот от звука видео -->
+                <div class="visualizer-box">
+                    <canvas id="audioVisualizer"></canvas>
+                </div>
+
+                <!-- Информация о треке текущего эдита -->
+                <div class="track-now">
+                    <h3 id="trackTitle">Avid</h3>
+                    <p id="trackArtist">SawanoHiroyuki[nZk]:mizuki</p>
+                </div>
+
+                <!-- Полоса перемотки -->
+                <div class="player-seek">
+                    <span id="currentTime">00:00</span>
+                    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
+                    <span id="totalTime">00:00</span>
+                </div>
+
+                <!-- Кнопки управления -->
+                <div class="player-controls">
+                    <button type="button" class="player-btn" id="prevTrackBtn"
+                        aria-label="Предыдущий эдит">&#9664;&#9664;</button>
+                    <button type="button" class="player-btn play-btn" id="playPauseBtn"
+                        aria-label="Воспроизвести или пауза">&#9654; PLAY</button>
+                    <button type="button" class="player-btn" id="nextTrackBtn"
+                        aria-label="Следующий эдит">&#9654;&#9654;</button>
+                </div>
+
+                <!-- Регулятор громкости -->
+                <div class="player-volume">
+                    <button type="button" class="mute-btn" id="muteBtn" aria-label="Отключить звук">VOL</button>
+                    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость">
+                    <span class="volume-value" id="volumeValue">80%</span>
+                </div>
+
+                <!-- Плейлист эдитов -->
+                <ul class="playlist" id="playlist"></ul>
+            </aside>
+
+        </main>
+        <!-- 3. НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+        <nav class="hud-bottom" aria-label="Разделы архива">
+            <a href="index.html" class="nav-node">00 // ТЕРМИНАЛ</a>
+            <a href="arsenal.html" class="nav-node">01 // АНГАР МЕХОВ</a>
+            <a href="world.html" class="nav-node">02 // ХРОНИКА ВОЙНЫ</a>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <a href="media.html" class="nav-node nav-meta active">EXT // MEDIA &amp; OST</a>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
